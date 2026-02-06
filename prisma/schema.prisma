@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model File {
+  id         String    @id @default(cuid())
+  ownerId    String    @map("owner_id")
+  bucket     String
+  objectKey  String    @map("object_key")
+  mimeType   String    @map("mime_type")
+  size       Int
+  createdAt  DateTime  @default(now()) @map("created_at")
+  deletedAt  DateTime? @map("deleted_at")
+
+  @@map("files")
+  @@index([ownerId])
+  @@index([deletedAt])
+}
